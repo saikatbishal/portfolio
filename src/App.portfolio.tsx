@@ -23,6 +23,7 @@ const BlogPost = React.lazy(() => import('./components/BlogPost'));
 const AstTranspiler = React.lazy(() => import('./components/AstTranspiler'));
 const Testimonials = React.lazy(() => import('./components/Testimonials'));
 const NotFound = React.lazy(() => import('./components/NotFound'));
+const Chatbot = React.lazy(() => import('./components/Chatbot'));
 
 // Optimized loading component for critical path
 const MinimalLoader = () => (
@@ -133,7 +134,12 @@ function App() {
       )}
 
       <ThemeProvider>
-        <AppContent />
+        <>
+          <AppContent />
+          <Suspense fallback={null}>
+            <Chatbot />
+          </Suspense>
+        </>
       </ThemeProvider>
     </BrowserRouter>
   );
